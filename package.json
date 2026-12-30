@@ -1,0 +1,23 @@
+{
+  "name": "pal-nest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsc -p tsconfig.web.json && node --watch server.ts",
+    "start": "tsc -p tsconfig.web.json && node server.ts",
+    "build": "tsc --noEmit && tsc -p tsconfig.web.json",
+    "typecheck": "tsc --noEmit",
+    "sync": "node scripts/sync.ts",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "ooz-wasm": "2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

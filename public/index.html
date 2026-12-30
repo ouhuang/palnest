@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帕鲁育种室 · 配种规划</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/egg.svg">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><img src="/egg.svg" alt="" width="38" height="42">帕鲁育种室</div>
+  <nav><button id="planner" aria-current="page"><i data-i="route"></i>配种规划</button><button id="catalog"><i data-i="book"></i>帕鲁图鉴</button></nav>
+  <select id="language" aria-label="Language"></select><button id="model"><span class="dot"></span>本地 AI</button>
+</div></header>
+<main class="wrap">
+  <div id="workspace">
+    <div class="intro"><h1>配种规划</h1>
+      <div id="mode"></div>
+    </div>
+    <div class="layout">
+      <section class="card box">
+        <div class="line"><h2>我的帕鲁 <small id="count"></small></h2><button id="bulk" class="plain"><i data-i="stars"></i>AI 录入</button></div>
+        <button id="savefile" class="outline"><i data-i="book"></i>从游戏存档导入</button>
+        <form id="quick">
+          <label for="names">一次输入多只，用逗号、空格或换行分隔</label>
+          <textarea id="names" rows="3" maxlength="80000" placeholder="天羽龙、百合女王、腾炎龙&#10;也可以写：公企丸丸 认真 神速"></textarea>
+          <button class="primary" id="import" type="submit">加入阵容并规划</button>
+          <div id="feedback" role="status"></div>
+        </form>
+        <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="搜索帕鲁或词条" aria-label="搜索已有帕鲁或词条"></label>
+        <div id="pets"></div>
+        <button id="add" class="outline"><i data-i="plus"></i>添加帕鲁</button>
+      </section>
+      <div class="right">
+        <section class="hero">
+          <div class="art" aria-hidden="true"><img id="portrait" alt=""></div>
+          <div class="hero-body">
+            <div class="eyebrow"><i data-i="target"></i>目标帕鲁 <span id="number"></span></div>
+            <button id="choose"></button>
+            <div class="desired"><span>目标词条</span><div id="wanted"></div></div>
+            <button class="primary" id="calculate"><i data-i="route"></i>规划配种路线</button>
+          </div>
+        </section>
+        <section class="card routes">
+          <div class="line"><h2>配种路线</h2><span id="summary" role="status"></span></div>
+          <label class="helpers"><input id="helpers" type="checkbox" checked>允许从全图鉴补充亲本</label><div id="output"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="dex" hidden>
+    <div class="intro"><h1>帕鲁图鉴</h1><span>点击帕鲁可添加到列表或设为目标</span></div>
+    <label class="search"><i data-i="search"></i><input type="search" id="dex-search" placeholder="搜索中文名、英文名或编号" aria-label="搜索图鉴"></label>
+    <div class="grid" id="gallery"></div>
+  </div>
+  <footer>数据来自 <a href="https://github.com/tylercamp/palcalc/releases/tag/v1.23.2" target="_blank" rel="noreferrer">PalCalc v1.23.2</a> · 游戏版本 1.1 · 非官方个人工具</footer>
+</main>
+<dialog id="popup" aria-labelledby="heading"><div class="line"><h2 id="heading"></h2><button class="icon" id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="panel"></div></dialog>
+</body></html>
